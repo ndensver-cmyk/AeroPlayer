@@ -1,0 +1,44 @@
+{
+  "name": "aero-player",
+  "version": "1.0.0",
+  "description": "Aero Player - reproductor de música",
+  "main": "main.js",
+  "author": "ndensver-cmyk",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.densver.aeroplayer",
+    "productName": "Aero Player",
+    "asar": true,
+    "files": [
+      "main.js",
+      "Aero-Player-sin-rastros (6).html",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aero Player"
+    }
+  }
+}
